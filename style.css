@@ -69,12 +69,12 @@ dt{font-size:14px;color:var(--soft)}dd{font-weight:700;line-height:1.35}
 .two td b{font:800 21px/1.1 Phudu,BVP;display:block}
 .pre{margin-bottom:4px}.pre li{display:flex;align-items:center;gap:10px;padding:4px 0}.pre b{font:800 21px/1 Phudu,BVP}.pre svg{width:36px;height:36px;padding:8px;border-radius:50%;border:2px solid var(--or)}
 .mini{font-size:14.5px;margin-top:8px;color:var(--soft)}
-/* a day: photo pinned (top on phones, left on laptops), timeline scrolls past once */
-.peek{position:sticky;top:0;height:44svh;z-index:2;overflow:hidden;background:var(--bg);display:flex;align-items:flex-end}
+/* a day: slim title bar under the navbar on phones (photos sit in the timeline), pinned photo beside it on laptops */
+.day{scroll-margin-top:var(--bar)}.peek{position:sticky;top:calc(var(--bar) - 1px);z-index:2;overflow:hidden;background:var(--bg);display:flex;align-items:flex-end}
 .peek canvas,.peek>img{position:absolute;inset:0;width:100%;height:100%}.peek>img{object-fit:cover;opacity:0;transition:opacity .6s}.peek>img.on{opacity:1}.gl .peek>img{display:none}html:not(.gl) .peek canvas{display:none}
-.ot{position:relative;z-index:1;width:100%;padding:12px var(--pad) 10px;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px 20px 0 0;border-bottom:1px solid var(--line)}
-.dd{font-weight:900;font-size:68px;line-height:.8;letter-spacing:-.04em;color:var(--or)}
-.peek h2{font-size:21px;margin-top:1px}.peek .wd{font-size:14px}.peek dl,.route{display:none}
+.ot{position:relative;z-index:1;width:100%;padding:8px var(--pad);display:flex;align-items:center;gap:12px;background:var(--card);border-bottom:1px solid var(--line)}
+.dd{font-weight:900;font-size:44px;line-height:.8;letter-spacing:-.04em;color:var(--or)}
+.peek h2{font-size:17px;margin-top:1px;text-wrap:wrap}.peek .wd{font-size:13px;line-height:1.3}.peek dl,.route{display:none}
 .rows{padding:18px var(--pad) 44px;background:var(--bg)}
 .line{position:relative}
 .line::before,.line::after{content:"";position:absolute;left:21px;top:22px;width:4px;border-radius:4px}
@@ -110,13 +110,13 @@ dt{font-size:14px;color:var(--soft)}dd{font-weight:700;line-height:1.35}
 .day.flip{grid-template-columns:min(54vw,900px) 1fr;padding:0 0 0 var(--pad)}.flip .peek{order:2}.flip .ot{margin:0 var(--pad) 6svh 0}
 .right .nighthold{justify-content:flex-end}
 .day:not(.flip){grid-template-columns:1fr min(54vw,900px);padding-right:var(--pad)}.day{display:grid;gap:2.4vw}
-.peek{height:100svh;background:none}.gl .peek canvas{display:none}
+.day{scroll-margin-top:0}.peek{top:0;height:100svh;background:none}.gl .peek canvas{display:none}
 .ot{width:auto;margin:0 0 6svh var(--pad);border-radius:22px;border:0;padding:20px 24px;box-shadow:0 14px 40px #0f314c2e;gap:20px}.dd{font-size:min(8vw,18svh)}.peek .wd{font-size:16px}.peek h2{font-size:clamp(22px,2vw,38px)}
 .rows{margin:calc(var(--bar) + 26px) 0 12svh;border-radius:24px;padding:26px clamp(20px,2.4vw,42px) 26px;background:#f9fcfffa;box-shadow:0 14px 50px #0f314c21;align-self:start}
 .line::before,.line::after{left:134px}.line>li{grid-template-columns:100px 46px 1fr;gap:0 16px;padding-bottom:26px}.line>li>.when{grid-column:1;grid-row:1;text-align:right;padding-top:7px;font-size:32px}.when i{display:block;margin:4px 0 0}.line>li>.node{grid-column:2;grid-row:1}
 .txt{display:flex;gap:18px;padding-top:4px}.txt>div{flex:1;min-width:0}.txt h3{font-size:25px;margin:2px 0 4px}.move .txt h3{font-size:22px}
 .thumb{display:block;flex:none;width:148px;height:104px;object-fit:cover;border-radius:12px}}
-@media(max-width:899px) and (orientation:portrait){.line>li>.when{grid-column:2;grid-row:1}.line>li>.node{grid-column:1;grid-row:1/3}.line>li>.txt{grid-column:2}}
+@media(max-width:899px) and (orientation:portrait){.peek canvas,.peek>img{display:none}.thumb{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:12px;margin-top:10px}.move .thumb{display:none}.line>li>.when{grid-column:2;grid-row:1}.line>li>.node{grid-column:1;grid-row:1/3}.line>li>.txt{grid-column:2}}
 @media(min-width:600px){.herotext h1{font-size:min(11.4vw,25svh)}}
 @media(min-width:900px){:root{--bar:76px}
 .brand{margin-right:16px}.brand img{height:62px}.bar nav{gap:2px}.bar nav a{height:56px;padding:0 9px}.bar nav b{font-size:20px}.bar nav b i{display:inline;font-size:.74em}.bar nav small{font-size:13px}.bar .lb{display:inline}.bar .wk::after{content:", "}.clock b{font-size:36px}.clock i{display:block;font-size:15px;min-width:36px;color:var(--soft)}

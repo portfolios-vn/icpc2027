@@ -7,7 +7,7 @@ const secs=$('main>section').map(el=>({...box(el),t2:+(el.dataset.t2||el.dataset
 const clockEl=document.getElementById('clock'),partEl=document.getElementById('part'),nowEl=document.getElementById('now'),tabs=$('.bar nav a'),strips=$('.strip')
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,stacked=matchMedia('(max-width:899px) and (orientation:portrait)')
 let vh=innerHeight,shown='',now='',line=0,anchors=[]
-function measure(){vh=innerHeight;line=vh*(stacked.matches?.62:.36);const y=scrollY,m=b=>{const r=b.el.getBoundingClientRect();b.top=r.top+y;b.h=r.height};anchors=[]
+function measure(){vh=innerHeight;line=vh*(stacked.matches?.42:.36);const y=scrollY,m=b=>{const r=b.el.getBoundingClientRect();b.top=r.top+y;b.h=r.height};anchors=[]
   const add=(p,t)=>anchors.push([Math.max(p,anchors.length?anchors[anchors.length-1][0]+1:p),t])
   for(const s of secs){m(s);s.rows.forEach(m);s.marks.forEach(m)
     if(s.rows.length)add(s.top-vh*.35,s.t);if(s.rows.length)for(const r of s.rows){add(r.top-line,r.t);add(r.top-line+r.h*.6,r.t)}

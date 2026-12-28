@@ -118,6 +118,7 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden)return;if(lo
   draw(now/1000,scrollY)}
 let lastT=0
 function draw(T,y){const dt=Math.min(.1,Math.max(0,T-lastT));lastT=T;vel+=(clamp(Math.abs(y-ly)/60)-vel)*.12;ly=y;cx+=(mx-cx)*.05;cy+=(my-cy)*.05;minute=ui(y)
+  if(stacked.matches&&secs.some(s=>s.peek&&s.top<=y+60&&s.top+s.h>=y+view())){for(const k in vids)vids[k].v.pause();return} // phones: the timetable covers the whole screen, nothing to draw
   if(eu.m.value&&eu.on.value<1)eu.on.value=Math.min(1,eu.on.value+.03)
   const now=sceneAt(y);if(!cur)cur=now;else if(now.key!==cur.key){if(t>=.5||!prev)prev=cur;cur=now;t=0}else cur=now
   t=Math.min(1,t+dt/.85);if(t>=1)prev=null
@@ -128,7 +129,6 @@ function draw(T,y){const dt=Math.min(.1,Math.max(0,T-lastT));lastT=T;vel+=(clamp
   const C=comp.u;if(prev){C.dimA.value=drawLayer(prev,rt[0],T,y);C.dimB.value=drawLayer(cur,rt[1],T,y);C.t.value=Math.max(.001,ss(t))}else{C.dimA.value=drawLayer(cur,rt[0],T,y);C.t.value=0}
   const nt=W<H&&cur.kind==='earth'&&(cur.s.el.querySelector('.ntext')||cur.s.el.querySelector('.herotext'));placeLabels(cur.kind==='earth'&&!prev&&C.dimA.value<.3,nt?nt.getBoundingClientRect().top-24:H*.96)
   const sn=x=>x.kind==='earth'||x.d?.in?0:x.kind==='photo'?.6:.8;snowNow+=(sn(cur)-snowNow)*.06;C.snow.value=snowNow;C.T.value=T%1000;C.vel.value=vel;R.setRenderTarget(null);R.render(comp.s,quadCam)
-  // phones: the pinned photo strip is a window onto the same picture
-  if(stacked.matches)for(const s of secs)if(s.peek){const r=s.peek.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const c=s.cv,w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(c.width!==w||c.height!==h){c.width=w;c.height=h}s.cx??=c.getContext('2d');s.cx.clearRect(0,0,w,h);s.cx.drawImage(canvas,0,-Math.round(r.top*dpr))}}
+}
 window.__stage={draw}
 requestAnimationFrame(frame)}
