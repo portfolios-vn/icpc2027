@@ -33,6 +33,8 @@ new ResizeObserver(measure).observe(document.querySelector('main'))
 const plain=()=>addEventListener('scroll',()=>ui(scrollY),{passive:true})
 if(document.documentElement.classList.contains('gl'))import('./stage.js').then(m=>m.start({secs,ui,view:()=>vh})).catch(e=>{console.error(e);document.documentElement.classList.remove('gl');measure();plain()})
 else plain()
+// one how-to video at a time
+const vids=$('.how video');for(const v of vids)v.addEventListener('play',()=>vids.forEach(o=>o!==v&&o.pause()))
 // title: the ribbon flutters and the BKSTAR face looks at the pointer
 if(!calm){const ra=$('.ra'),rb=$('.rb'),face=document.querySelector('.face'),hero=document.getElementById('top');let px=0,py=0,x=0,y=0
   addEventListener('pointermove',e=>{const r=face.getBoundingClientRect();px=clamp((e.clientX-r.left-r.width/2)/innerWidth*2,-1,1);py=clamp((e.clientY-r.top-r.height/2)/innerHeight*2,-1,1)},{passive:true})

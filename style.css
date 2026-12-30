@@ -154,3 +154,16 @@ html:not(.gl) .hero,html:not(.gl) .night{background:var(--bg) url(earth/still-da
 .leg .lw{padding-left:28px;margin-top:4px;color:var(--soft)}
 @media(min-width:1600px) and (min-height:850px){.leg{font-size:17px}}
 @media(min-width:900px){.leg{margin-top:9px;padding:7px 14px 8px;line-height:1.4}.leg ol{display:flex;flex-wrap:wrap;gap:1px 16px;margin-top:3px}.leg .lw{margin-top:1px}.line>li{padding-bottom:22px}}
+
+/* how-to videos: beside their steps on laptops, above them on phones */
+.tm{margin-top:28px;scroll-margin-top:calc(var(--bar) + 14px)}.tm .lead{max-width:62ch;margin-bottom:26px}.hows{display:grid;gap:36px 40px}.how{display:grid;gap:16px;scroll-margin-top:calc(var(--bar) + 14px)}
+.how video{display:block;width:100%;max-width:330px;height:auto;aspect-ratio:9/16;margin:auto;border-radius:16px;border:1px solid var(--line);background:var(--bg)}
+.how h3{font-size:25px}.how .dur{font-size:14.5px;color:var(--soft);margin:4px 0 8px}.how ol{counter-reset:s}.how li{counter-increment:s;position:relative;padding:9px 0 9px 42px;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.how li::before{content:counter(s);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--or);font:800 17px/28px Phudu,BVP;text-align:center}
+.leg .lw a{color:var(--deep);font-weight:700;text-underline-offset:3px;display:inline-block;padding:4px 0}
+@media(min-width:900px){.hows{grid-template-columns:1fr 1fr}.how{grid-template-columns:minmax(200px,250px) 1fr;align-items:start;gap:22px}.how video{margin:0}}
+@media(min-width:1600px) and (min-height:850px){.how{grid-template-columns:290px 1fr}.how li{font-size:18px}}
+.hy{font-family:BVP;font-weight:700}
+
+.cards{margin:0 0 30px;max-width:640px}.cards img{display:block;width:100%;height:auto}.cards figcaption{font-size:16px;line-height:1.45;color:var(--soft);margin-top:6px}.lw .tcard{display:inline-block;width:64px;height:auto;margin-right:10px;vertical-align:middle}
+.nb{white-space:nowrap}
