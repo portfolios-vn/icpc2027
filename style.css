@@ -141,3 +141,16 @@ dt{font-size:14px;color:var(--soft)}dd{font-weight:700;line-height:1.35}
 /* no WebGL or reduced motion */
 html:not(.gl) .hero,html:not(.gl) .night{background:var(--bg) url(earth/still-day.jpg) center/cover}html:not(.gl) .night{height:auto;min-height:100svh}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 6+ stops: columns follow the label width so long names do not touch */
+@media (min-width:900px){.route:has(li:nth-child(6)) li{flex:1 1 auto}}
+@media (min-width:900px) and (max-width:1200px){.route:has(li:nth-child(6)) li{font-size:12px}}
+
+/* how to get to the next stop */
+.leg{grid-column:-2/-1;margin-top:12px;padding:10px 14px 11px;border-radius:12px;background:var(--tint);font-size:15px;line-height:1.45}
+.leg p{display:flex;gap:8px;align-items:flex-start}.leg p svg{font-size:20px;flex:none;color:var(--deep);margin-top:1px}
+.leg ol{list-style:none;margin:6px 0 0;padding:0 0 0 28px;display:grid;gap:3px}.leg li{position:relative;padding-left:17px}
+.leg li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:50%;background:var(--lc)}
+.leg .lw{padding-left:28px;margin-top:4px;color:var(--soft)}
+@media(min-width:1600px) and (min-height:850px){.leg{font-size:17px}}
+@media(min-width:900px){.leg{margin-top:9px;padding:7px 14px 8px;line-height:1.4}.leg ol{display:flex;flex-wrap:wrap;gap:1px 16px;margin-top:3px}.leg .lw{margin-top:1px}.line>li{padding-bottom:22px}}
